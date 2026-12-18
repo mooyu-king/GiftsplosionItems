@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Giftsplosion Items//Opening dates//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:unwrapping-2026-1@giftsplosionitems.com
+DTSTAMP:20261218T000000Z
+DTSTART:20261222T050029Z
+DTEND:20261222T051529Z
+SUMMARY:Giftsplosion Unwrapping Day 1
+URL:https://www.roblox.com/events/7423852101335384720
+DESCRIPTION:Open your gifts in the Roblox event hub.
+END:VEVENT
+END:VCALENDAR
