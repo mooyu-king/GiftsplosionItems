@@ -308,4 +308,51 @@ footer p{color:#c7d7ef;font-size:15px;margin-top:10px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(prefers-contrast:more){:root{--edge:#7791b2;--muted:#16365d}.reward{border-color:var(--edge)}}
 @media(prefers-reduced-transparency:reduce){dialog::backdrop{background:#14294b}}
+.catalog-note{margin-right:auto;margin-left:22px;display:flex;align-items:center;gap:12px;color:#435d85;font-size:.9rem;min-height:32px}
+.catalog-note a{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap;font-weight:700}
+#gallery .toolbar{margin-top:5px}
+#gallery:focus{outline:none}
+#gallery input:focus-visible{outline:0}
+#gallery .search:focus-within,.select:focus-within{box-shadow:0 0 0 3px #2160cd33;border-color:#225fcf}
+#mine-label{line-height:1.4}#mine .reset{white-space:nowrap}
+#empty .btn{margin:4px}
+#empty p{max-width:47em}
+#gallery .card-caption span{overflow-wrap:anywhere}
+#gallery .card-caption h3{overflow-wrap:break-word}
+.proof{display:flex;flex-wrap:wrap;gap:4px 16px;margin:5px 0 10px}
+.proof a{font-size:.91rem;display:inline-flex;gap:4px;align-items:center;min-height:44px;font-weight:700;text-decoration:underline}
+.proof a .ic{height:14px;width:14px}
+#item-dialog{overscroll-behavior:contain}
+#item-dialog .steps p{hyphens:none}
+#item-dialog .play{width:100%}
+#item-dialog .partner{width:100%}
+#item-dialog .steps small{line-height:1.5}
+#item-dialog .fine{text-align:left}
+.cards .reward:focus-within{border-color:#1967de}
+[aria-current=page]:hover{color:#164086}
+@media(max-width:900px){
+ .gallery-head{flex-wrap:wrap;row-gap:0}
+ .catalog-note{order:3;flex-basis:100%;margin:0}
+}
+@media(max-width:580px){
+ .catalog-note{font-size:.77rem;justify-content:space-between;gap:5px}
+ #gallery .gallery-head{min-height:39px}
+ #gallery .toolbar{margin-top:0}
+ .proof{gap:2px 12px;margin:2px 0 5px}
+ .proof a{font-size:.84rem}
+ .proof .ic{display:none}
+ #mine{padding:6px;gap:5px}
+ #mine .reset{padding:4px 8px}
+ #gallery .marked{top:6px;left:5px}
+ .hero p{hyphens:none}
+}
+@media(max-width:370px){
+ .catalog-note{font-size:.72rem}
+ #mine>svg{display:none}
+ .proof a{font-size:.78rem}
+}
+@media(prefers-reduced-motion:no-preference){
+ dialog[open]{animation:open-dialog .14s ease-out}
+ @keyframes open-dialog{from{opacity:.2;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+}
 
