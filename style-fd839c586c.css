@@ -119,6 +119,69 @@ body:has(dialog[open]){overflow:hidden}
 #install-help button:not(.close){margin-top:8px}
 
 
+.hero .season{width:fit-content;padding:3px 7px;border-radius:8px;background:#052262b8;color:#f3fbff;line-height:1.4}
+.dti-callout,.dti-lead,.dti-row,.dti-actions,.dti-jumps {display:grid;align-items:center;gap:14px}
+.dti-callout{grid-template-columns:auto 1fr auto;padding:12px 18px;margin:20px auto 0;border:1px solid #cfdeff;border-radius:17px;background:linear-gradient(105deg,#ffeaf5,#fff 50%,#e4f1ff);color:var(--ink);text-decoration:none}
+.dti-callout span,.dti-callout b,.dti-back,.dti-ticket,.dti-status{display:flex;align-items:center;gap:7px}
+.dti-callout span{color:#942967;font:1.26rem var(--title)}
+.dti-callout b{color:var(--blue)}.dti-callout:hover b,.dti-detail:hover{text-decoration:underline}
+.dti-detail,.dti-back{min-height:44px;font-weight:700}
+.dti-detail{display:inline-flex;align-items:center}
+.dti-back{width:fit-content;text-decoration:none}
+.dti-lead{grid-template-columns:1.07fr 1fr;gap:3%;background:linear-gradient(130deg,white 30%,#f0eaff);border:1px solid var(--edge);box-shadow:var(--shadow);border-radius:26px;margin:22px 0 14px;padding:clamp(20px,3vw,38px)}
+.dti-lead h1{margin:6px 0 12px;text-wrap:balance}
+.dti-lead p{font-size:1.08rem}.dti-lead .dti-status{font-size:.91rem;line-height:1.4;text-align:left}
+.dti-lead figure{margin:0;position:relative}
+.dti-lead figcaption{position:absolute;bottom:8px;right:9px;border-radius:8px;padding:3px 7px;background:#102958dc;color:white;font-size:.77rem}
+.dti img{width:100%;border-radius:18px}
+.dti-jumps{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.dti-jumps a{background:#fff;box-shadow:var(--shadow);border:1px solid var(--edge)}
+.dti-actions{grid-template-columns:repeat(2,minmax(0,1fr));margin:18px 0;max-width:520px}
+.dti-actions .btn{min-height:50px;font-size:1.02rem;gap:7px;padding:6px;border-radius:15px;text-align:center}
+.dti .btn .i-external{width:16px}
+.dti-row{grid-template-columns:40% minmax(0,1fr);gap:28px}
+.dti .reading h2{margin-bottom:12px}
+.dti .reading p{margin:12px 0}
+.dti-row .btn{font-size:.96rem}
+.dti-ticket{padding:6px 8px 6px 16px;justify-content:space-between;background:#f5f0ff;border-radius:14px}
+.dti-ticket code{color:#69268a;user-select:all;font-weight:bold;font-size:1.15rem}
+.dti-ticket button{color:#542276;background:white}
+#dti-result{font-size:.91rem;color:#16624e}
+@media (max-width:940px){
+ .dti-row{gap:18px}
+ .dti-actions{gap:8px}
+ .dti-actions .btn{font-size:.94rem;gap:4px}
+ .dti-jumps a{font-size:.9rem;padding:4px;gap:5px}
+ .dti-callout{gap:9px;font-size:.88rem;padding:10px}
+}
+@media(max-width:760px){
+ .dti-lead,.dti-row{grid-template-columns:minmax(0,1fr);gap:16px}
+ .dti-lead{margin-top:12px;border-radius:18px;padding:12px 16px 16px}
+ .dti-lead p{font-size:1rem}
+ .dti-row img,.dti-lead figure{max-width:480px;margin:auto}
+ .dti-jumps{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .dti-callout{grid-template-columns:1fr auto;gap:3px 6px;margin-top:12px}
+ .dti-callout strong{grid-column:1/-1;grid-row:2}
+ .dti-callout span{font-size:1.02rem}
+ .dti-callout b{font-size:.82rem}
+}
+@media(max-height:500px) and (min-width:640px) and (max-width:1100px){
+ .dti-lead{grid-template-columns:1.32fr 1fr;gap:12px;margin:8px auto;padding:8px 14px}
+ .dti-lead h1{font-size:clamp(1.45rem,3.25vw,2.1rem);margin:2px 0 6px}
+ .dti-lead p{font-size:.9rem;line-height:1.33}
+ .dti-lead .dti-status{font-size:.79rem}
+ .dti-lead .dti-actions{margin:9px auto}
+ .dti-lead .btn{min-height:44px}
+ .dti-back{font-size:.9rem}
+}
+@media(max-width:410px){
+ .dti-actions .btn{font-size:.88rem}
+ .dti-actions .btn .i-external,.dti-callout span .ic{display:none}
+ .dti-callout b{font-size:.76rem;gap:1px}
+ .dti-callout span{font-size:.94rem}
+ .dti .reading{padding:15px}
+}
+@media(max-width:370px){.dti-callout b .ic{display:none}.dti-jumps a{font-size:.8rem}}
 .intro,.reading,.info,.tool{padding:clamp(22px,3.4vw,48px);margin:26px auto}
 .intro{display:flex;align-items:center;gap:5%;background:linear-gradient(110deg,#fff,#e1f1ff)}
 .intro img{width:22%;mix-blend-mode:multiply}

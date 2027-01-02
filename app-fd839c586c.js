@@ -132,7 +132,9 @@ function gallery(){
  const standard=new Set('a an the for of in on to get earn how can i do roblox giftsplosion giftplosion 2026 ugc free reward rewards event items item all list guides guide claim unlock find what are is 29 33 4'.split(' '))
  function search(){
    const raw=query.value.toLowerCase().replace(/\badoptme\b/g,'adopt me').replace(/\b(?:giveaway|promo) codes?\b/g,'codes').replace(/\b(lamp shades?|lamp-shades?)\b/g,'lampshade').replace(/[’']/g,'').replace(/(\+|plus\s*)1\b/g,'plus1')
-   const tokens=raw.match(/[a-z0-9]+/g)||[]
+   const terms=raw.match(/[a-z0-9]+/g)||[]
+   const isDti=/\b(?:dti|dress\s*to\s*impress|happy\s*2027)\b/.test(raw)
+   const tokens=isDti?terms.filter(t=>!['code','codes','2027'].includes(t)):terms
    let group='all'
    const words=tokens.filter(t=>{
      if(['lamp','lamps','lampshade','lampshades','launchers','launcher'].includes(t)){group='Lampshade';return false}
@@ -275,7 +277,7 @@ function gallery(){
     const body=$('#dialog-body')
     body.replaceChildren(c.querySelector('.steps').cloneNode(true))
     const tip=document.createElement('p')
-    tip.textContent=c.dataset.kind==='Lampshade'?'Stay in the same server as the launcher and move to the landing spot. No partner badge is needed.':`After earning the badge, check the ${c.querySelector('.card-caption span').textContent.trim()} display at HQ. If Claim appears, select it and check your avatar inventory.`
+    tip.textContent=c.id==='lana'?'If you already earned both badges, check shoulder accessories in your Roblox avatar inventory.':c.dataset.kind==='Lampshade'?'Stay in the same server as the launcher and move to the landing spot. No partner badge is needed.':`After earning the badge, check the ${c.querySelector('.card-caption span').textContent.trim()} display at HQ. If Claim appears, select it and check your avatar inventory.`
     body.querySelector('.fallback-tip').replaceWith(tip)
     body.append($('#progress-buttons').content.cloneNode(true))
     if(c.dataset.kind==='Lampshade')body.querySelector('[data-mark="1"]').remove()
@@ -297,6 +299,24 @@ function gallery(){
  window.addEventListener('hashchange',locationFilter)
  locationFilter()
  return render
+}
+const dtiCopy=$('[data-copy-dti]')
+if(dtiCopy){
+ dtiCopy.hidden=false
+ dtiCopy.onclick=async()=>{
+  const code=$('.dti-ticket code')
+  try{
+   await navigator.clipboard.writeText(code.textContent)
+   $('#dti-result').textContent='Copied. Open DTI to redeem.'
+  }catch{
+   const range=document.createRange()
+   range.selectNodeContents(code)
+   const selection=window.getSelection()
+   selection?.removeAllRanges()
+   selection?.addRange(range)
+   $('#dti-result').textContent='Select and copy the code manually.'
+  }
+ }
 }
 const refresh=$('#gallery')?gallery():$('#daily')?schedule():()=>{}
 function sync(){memory.clear();refresh()}

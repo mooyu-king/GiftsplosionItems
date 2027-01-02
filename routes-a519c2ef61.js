@@ -1,0 +1,1 @@
+self.addEventListener('install',event=>event.waitUntil(caches.open('gi-pages').then(c=>c.addAll(["/","/schedule/","/adopt-me/","/dress-to-impress/","/about/","/contact/","/privacy-policy/","/terms/"]))))
